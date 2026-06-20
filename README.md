@@ -37,6 +37,8 @@ Four-class image classification (`unripe` / `ripe` / `overripe` / `rotten`) on t
 
 **Class counts (original):** unripe 3,033 (green skin), ripe 5,460 (yellow, little spotting), overripe 3,672 (yellow with brown spots), rotten 1,313 (black/collapsed skin). The class imbalance (rotten is rarest) is handled with weighted loss.
 
+🔗 **Dataset:** [Banana Ripeness Classification v6 on Roboflow Universe](https://universe.roboflow.com/search?q=banana+ripeness) (CC BY 4.0).
+
 ## Results
 
 | Model | Accuracy | Macro-F1 | Weighted-F1 | Macro ROC-AUC | Inference ms/img |
@@ -99,16 +101,6 @@ Benchmark and M1 CIs overlap → the 0.3 pp gap is **within sampling noise**: M1
 - **Mild train-only online augmentation.** Because Roboflow already augments offline, the online augmentation is intentionally light (small flips/rotations) and applied to the training set only — it is defensible precisely because it is not stacked aggressively on top of the offline pipeline.
 - **Weighted sparse categorical cross-entropy.** Class weights counter the rotten-class scarcity so the rare-but-important "rotten" decisions aren't sacrificed.
 - **Cosine LR decay + early stopping.** Stable convergence; M2's early stopping likely fired *before* cosine decay could regularise the larger network, contributing to its underperformance.
-
-## Oral defence — core answers
-
-- **Own model:** M1, a custom 3-block CNN trained from scratch.
-- **Benchmark:** frozen MobileNetV2, only the softmax head trained.
-- **Improved own model:** M2, custom residual blocks plus SE attention.
-- **Best final model:** M1 — accuracy 0.9801, macro-F1 0.9807.
-- **Why M2 failed:** deeper architecture, capacity oversizing, early stopping before cosine decay could regularise, and weak overripe recall (0.846).
-- **Why pHash split:** offline augmentation creates near-duplicates; grouping pHash-connected components prevents train–test leakage.
-- **Main failure boundary:** overripe vs rotten.
 
 ## Limitations
 
