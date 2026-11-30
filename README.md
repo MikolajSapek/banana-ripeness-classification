@@ -125,4 +125,4 @@ Benchmark and M1 CIs overlap → the 0.3 pp gap is **within sampling noise**: M1
 
 ## License
 
-Code released under the MIT License. The underlying dataset is © its authors under CC BY 4.0 (Roboflow Universe).
+Code released under the Apache License 2.0 (see LICENSE and NOTICE). The underlying dataset is © its authors under CC BY 4.0 (Roboflow Universe).
